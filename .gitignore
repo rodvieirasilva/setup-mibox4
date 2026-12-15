@@ -1,0 +1,11 @@
+# Local device details (MAC, serial, IP, credentials) - never commit
+device.local.txt
+.env
+
+# Logs and generated artifacts
+*.log
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
