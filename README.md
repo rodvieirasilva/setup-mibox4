@@ -85,16 +85,23 @@ splash screen.
 Debloat is opt-in: `cp debloat.conf.example debloat.conf`, review it, then
 `mise run tune -- --debloat`. Only `pm disable-user` is used (data preserved).
 
-## RJ romantic theme (planned)
+## RJ romantic theme
 
 The moto repo themes the boot chain because it has Magisk root; this box has a
-locked bootloader, so the theme lives in what Android exposes without root:
+locked bootloader, so the theme lives in the custom launcher
+(`submodules/mibox-launcher`, package `app.mibox.launcher`) using the `#080F21`
+navy / `#7AA2F7` / `#7DCFFF` blue palette, while Fotoo remains the screensaver:
 
-- launcher + wallpaper (palette `#080F21` navy, blue accents from
-  `glance/glance.yml` in setup-motog8power)
-- idle screensaver as the "RJ splash"
-- boot logo/animation only if the bootloader-unlock route is ever taken
-  (risky, loses the Netflix ESN - see `docs/tuning.md` and the unlock guide)
+- `RjSplash`: animated `R ♥ J` splash screen with beating heart, bubble rings,
+  and drifting blue hearts
+- `RibbonBackdrop`: navy gradient with luminous blue glass ribbon, faint blue
+  hearts, and a subtle `R ♥ J` watermark
+- Featured pins: Stremio, SmartTube, and Tiviate (plus an `RJ Splash` demo tile
+  in All apps)
+
+![RJ Home](docs/images/rj-home.png)
+![RJ All apps](docs/images/rj-apps.png)
+![RJ Splash](docs/images/rj-splash.png)
 
 ## Notes
 
