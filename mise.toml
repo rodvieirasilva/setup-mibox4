@@ -1,0 +1,27 @@
+[tools]
+shellcheck = "latest"
+shfmt = "latest"
+
+[tasks.connect]
+description = "Connect to the Mi Box over adb and print model info"
+run = "./scripts/check/connect.sh"
+
+[tasks.status]
+description = "Health, memory, storage, process limit and AOT status"
+run = "./scripts/check/status.sh"
+
+[tasks.tune]
+description = "Apply the safe tuning set (settings, process limit, cleanup)"
+run = "./scripts/setup/tune.sh --safe"
+
+[tasks.tune-dry]
+description = "Preview the safe tuning set without changing anything"
+run = "./scripts/setup/tune.sh --safe --dry-run"
+
+[tasks.revert]
+description = "Undo the tuning and re-enable disabled packages"
+run = "./scripts/setup/revert.sh"
+
+[tasks.rj-theme]
+description = "Build the RJ wallpaper/splash and push them to the box"
+run = "./scripts/setup/rj-theme.sh"

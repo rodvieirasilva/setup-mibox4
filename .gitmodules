@@ -1,0 +1,6 @@
+[submodule "submodules/mibox4-tuning"]
+	path = submodules/mibox4-tuning
+	url = https://github.com/andreytsar/mibox4-tuning
+[submodule "submodules/mibox-launcher"]
+	path = submodules/mibox-launcher
+	url = git@github.com:rodvieirasilva/mibox-launcher.git

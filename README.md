@@ -55,6 +55,47 @@ The box is registered in the homelab DHCP and DNS (setup-motog8power repo):
 - `dhcp-reservations.local` - static lease by Wi-Fi MAC (AdGuard Home DHCP)
 - `dns-rewrites.conf` - `mibox4.home.arpa`, `mibox4.lan`, `mibox4.local` -> the box IP
 
+## Repo
+
+| Path | Purpose |
+| --- | --- |
+| `scripts/check/connect.sh` | adb connect + model info |
+| `scripts/check/status.sh` | read-only health/RAM/storage/AOT report |
+| `scripts/setup/tune.sh` | non-root tuning modules (ported from [mibox4-tuning](https://github.com/andreytsar/mibox4-tuning), adapted to Android 9) |
+| `scripts/setup/revert.sh` | undo tuning and re-enable disabled packages |
+| `debloat.conf.example` | reviewable package list for `tune.sh --debloat` |
+| `docs/tuning.md` | what was ported and which Android 12 features do not exist on Android 9 |
+
+mise tasks: `connect`, `status`, `tune`, `tune-dry`, `revert`.
+
+## Tuning
+
+```bash
+mise run status     # read-only report
+mise run tune-dry   # preview the safe set
+mise run tune       # animations off, scanning/telemetry off, max_cached_processes=4, cleanup
+mise run revert     # undo
+```
+
+Applied on 2026-12-15: `CUR_MAX_CACHED_PROCESSES` 32 -> 4 (empty 16 -> 2),
+animations off, Wi-Fi scanning/telemetry off, `/data` 86% -> 61% after the
+cache trim. The screensaver stays on - it is the rootless stand-in for the RJ
+splash screen.
+
+Debloat is opt-in: `cp debloat.conf.example debloat.conf`, review it, then
+`mise run tune -- --debloat`. Only `pm disable-user` is used (data preserved).
+
+## RJ romantic theme (planned)
+
+The moto repo themes the boot chain because it has Magisk root; this box has a
+locked bootloader, so the theme lives in what Android exposes without root:
+
+- launcher + wallpaper (palette `#080F21` navy, blue accents from
+  `glance/glance.yml` in setup-motog8power)
+- idle screensaver as the "RJ splash"
+- boot logo/animation only if the bootloader-unlock route is ever taken
+  (risky, loses the Netflix ESN - see `docs/tuning.md` and the unlock guide)
+
 ## Notes
 
 - Wi-Fi power-save makes the box answer slowly when idle (hundreds of ms of

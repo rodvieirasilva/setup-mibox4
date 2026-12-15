@@ -1,0 +1,57 @@
+# App state for the Mi Box 4, applied by scripts/setup/tune.sh --debloat
+#
+#   action<TAB>package
+#
+#   disable  pm disable-user --user 0 (reversible, app data is kept)
+#   keep     pm enable
+#
+# Copy to debloat.conf, review every line, then: mise run tune -- --debloat
+# Undo everything: mise run revert  (it re-enables every disabled package)
+#
+# Packages marked [!] were verified installed on this Android 9 build
+# (2026-12-15). The rest are kept from andreytsar/mibox4-tuning and are
+# skipped automatically when not installed.
+#
+# Home screens: do not disable com.mitv.tvhome.atv / com.google.android.tvlauncher
+# until another launcher is the default home (tune.sh --disable-stock-launcher
+# does that check for you).
+
+# --- wanted: keep the UI pieces the RJ theme will use -----------------------
+keep	com.google.android.tvlauncher
+# keep	com.android.dreams.basic        # screensaver fallback, RJ screensaver later
+
+# --- Xiaomi / MiTV telemetry and bloat --------------------------------------
+disable	android.autoinstalls.config.xiaomi.mibox3   # [!] preinstall config
+disable	com.miui.tv.analytics                        # [!] usage analytics
+disable	com.mitv.download.service                    # [!]
+disable	com.mitv.milinkservice                       # [!] MiLink casting
+disable	com.mitv.tvhome.michannel                    # [!] Mi Channel ads
+disable	com.mitv.videoplayer                         # [!] Xiaomi player
+disable	com.xm.webcontent                            # [!] web content feed
+# disable	com.mitv.tvhome.atv                     # [!] Xiaomi home - only with an alt launcher
+# disable	com.xiaomi.mitv.updateservice           # [!] OTA updates - keep if you plan to update to Android 12
+
+# --- Google TV bloat --------------------------------------------------------
+disable	com.google.android.backdrop                  # [!] ambient mode (~358 MB RES, replaced by the RJ screensaver)
+disable	com.google.android.feedback                  # [!]
+disable	com.google.android.katniss                   # [!] voice search backend
+disable	com.google.android.onetimeinitializer        # [!]
+disable	com.google.android.partnersetup              # [!]
+disable	com.google.android.syncadapters.calendar     # [!]
+disable	com.google.android.tungsten.setupwraith      # [!]
+disable	com.google.android.tvrecommendations         # [!] home screen ads row
+disable	com.google.android.videos                    # [!] Play Movies
+# disable	com.google.android.tts                  # [!] needed by assistant/accessibility
+# disable	com.google.android.marvin.talkback      # [!] accessibility - keep unless unused
+
+# --- unused AOSP services on a TV box --------------------------------------
+disable	com.android.backupconfirm                    # [!]
+disable	com.android.camera2                          # [!] no camera
+disable	com.android.printspooler                      # [!]
+disable	com.android.settings.intelligence             # [!] settings search index
+disable	com.android.sharedstoragebackup               # [!]
+disable	com.android.wallpaperbackup                   # [!]
+# disable	com.android.dreams.basic                # [!] basic screensaver
+# disable	com.android.providers.calendar          # [!]
+# disable	com.android.providers.tv                # [!] TV channels/EPG - keep if you use live TV
+# disable	com.android.statementservice            # [!] app link verification
