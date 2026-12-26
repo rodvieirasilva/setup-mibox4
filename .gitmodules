@@ -4,6 +4,3 @@
 [submodule "submodules/mibox-launcher"]
 	path = submodules/mibox-launcher
 	url = git@github.com:rodvieirasilva/mibox-launcher.git
-[submodule "submodules/rj-files"]
-	path = submodules/rj-files
-	url = git@github.com:rodvieirasilva/rj-files.git

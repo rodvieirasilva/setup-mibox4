@@ -117,9 +117,8 @@ The box is registered in the homelab DHCP and DNS (`setup-motog8power` repo):
 ## RJ companion apps & theme
 
 Because the Mi Box 4 has a locked bootloader, the RJ experience lives in
-dedicated companion Android TV apps (kept as git submodules) using the
-`#080F21` navy / `#7AA2F7` / `#7DCFFF` blue palette, while Fotoo remains the
-screensaver:
+dedicated companion Android TV apps using the `#080F21` navy / `#7AA2F7` /
+`#7DCFFF` blue palette, while Fotoo remains the screensaver:
 
 - **RJ Launcher** ([rodvieirasilva/mibox-launcher](https://github.com/rodvieirasilva/mibox-launcher),
   `submodules/mibox-launcher`, package `app.mibox.launcher`):
@@ -130,12 +129,20 @@ screensaver:
   - Featured pins: Stremio, SmartTube, and Tiviate (plus an `RJ Splash` demo
     tile in All apps)
 - **RJ Files** ([rodvieirasilva/rj-files](https://github.com/rodvieirasilva/rj-files),
-  `submodules/rj-files`, package `app.rjfiles`):
+  [latest GitHub Release APK](https://github.com/rodvieirasilva/rj-files/releases/latest),
+  package `app.rjfiles`):
   - Android TV 9 on the Mi Box 4 ships without `DocumentsUI` (only a bare
     `DocumentsStub`), so apps that open a system folder/file picker fail.
   - `rj-files` provides a resilient, TV-remote-friendly `DocumentsProvider` and
     SAF folder/file picker with an always-available internal storage fallback
     even when adopted USB storage is unplugged.
+  - Download, verify (`SHA256SUMS.txt`), and install over ADB:
+
+    ```bash
+    mise run rj-files-dry                       # preview URLs, target path, and ADB commands
+    ./scripts/setup/rj-files.sh --download-only # download & verify into .build/rj-files/ only
+    mise run rj-files                           # download, verify, install, and grant storage permissions
+    ```
 
 ![RJ Home](docs/images/rj-home.png)
 ![RJ All apps](docs/images/rj-apps.png)
@@ -151,12 +158,12 @@ screensaver:
 | `scripts/setup/tune.sh` | Non-root tuning & debloat modules (ported from [mibox4-tuning](https://github.com/andreytsar/mibox4-tuning), adapted to Android 9) |
 | `scripts/setup/revert.sh` | Undo tuning, re-enable disabled packages, and reinstall uninstalled packages |
 | `scripts/setup/rj-theme.sh` | Build and push 1920x1080 RJ wallpaper & screensaver assets |
+| `scripts/setup/rj-files.sh` | Download, verify (SHA-256), and install the [rj-files](https://github.com/rodvieirasilva/rj-files/releases/latest) APK (`app.rjfiles`) over ADB (`mise run rj-files` / `mise run rj-files-dry`) |
 | `debloat.conf` | Active debloat package list (`uninstall` / `disable` / `keep`) |
 | `debloat.conf.example` | Annotated template for `debloat.conf` |
 | `docs/tuning.md` | Porting notes and Android 9 vs Android 12 differences |
 | `submodules/mibox4-tuning` | Upstream non-root tuning reference |
 | `submodules/mibox-launcher` | Custom RJ Android TV launcher (`app.mibox.launcher`) |
-| `submodules/rj-files` | TV-remote `DocumentsProvider` & folder/file picker ([rodvieirasilva/rj-files](https://github.com/rodvieirasilva/rj-files), `app.rjfiles`) |
 
 ## Development & Checks (`mise`)
 

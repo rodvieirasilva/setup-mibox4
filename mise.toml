@@ -35,6 +35,14 @@ run = "./scripts/setup/revert.sh"
 description = "Build the RJ wallpaper/splash and push them to the box"
 run = "./scripts/setup/rj-theme.sh"
 
+[tasks.rj-files]
+description = "Download, verify, and install the RJ Files APK over adb"
+run = "./scripts/setup/rj-files.sh"
+
+[tasks.rj-files-dry]
+description = "Preview the RJ Files APK download and adb install without changing anything"
+run = "./scripts/setup/rj-files.sh --dry-run"
+
 [tasks.lint]
 description = "Run bash -n and shellcheck -S warning on all scripts"
 run = """
