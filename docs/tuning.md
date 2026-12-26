@@ -16,17 +16,20 @@ the port keeps what works on Pie and guards the rest.
 | `mOverrideMaxCachedProcesses` lock | not needed here | `activity_manager_constants` applies directly (`CUR_MAX_CACHED_PROCESSES=4`); the oatdump/service-call fallback stays for newer firmware |
 | `use_compaction` | n/a | part of the guarded `device_config` block |
 
-Everything else works on this build: `settings put`, `pm disable-user`,
-`cmd appops`, `cmd package compile`, `pm trim-caches`, `am kill-all`, `oatdump`.
+Everything else works on this build: `settings put`, `pm uninstall --user 0`,
+`pm disable-user`, `cmd appops`, `cmd package compile`, `pm trim-caches`,
+`am kill-all`, `oatdump`.
 
 ## Commands
 
 ```bash
-mise run connect    # adb connect + model info
-mise run status     # read-only health/RAM/storage report
-mise run tune-dry   # preview the safe set
-mise run tune       # settings + process limit + cleanup
-mise run revert     # undo tuning and re-enable disabled packages
+mise run connect      # adb connect + model info
+mise run status       # read-only health/RAM/storage report
+mise run tune-dry     # preview the safe set
+mise run tune         # settings + process limit + cleanup
+mise run debloat-dry  # preview debloat.conf without changing anything
+mise run debloat      # apply debloat.conf (uninstall/disable/keep)
+mise run revert       # undo tuning, re-enable disabled & reinstall uninstalled packages
 ```
 
 Selective modules:
@@ -36,17 +39,24 @@ Selective modules:
 ./scripts/setup/tune.sh --process-limit
 ./scripts/setup/tune.sh --bg-restrict
 ./scripts/setup/tune.sh --aot-compile
-./scripts/setup/tune.sh --debloat            # needs debloat.conf (review it first)
+./scripts/setup/tune.sh --debloat                 # applies debloat.conf (review it first)
 ./scripts/setup/tune.sh --disable-stock-launcher  # only with an alternative launcher
 ```
 
 ## Debloat
 
-`debloat.conf.example` is the upstream package list intersected with what is
-actually installed on this box, with the risky entries commented out and the
-reason next to each one. Copy it to `debloat.conf`, review, then apply. Only
-`pm disable-user` is used, so `mise run revert` (or `pm enable <pkg>`) undoes
-everything; app data is never deleted.
+`debloat.conf.example` and `debloat.conf` intersect the upstream package list
+with what is actually installed on this Android 9 build, with risky or
+hardware-dependent entries commented out and annotated (for example, keeping
+`com.google.android.katniss` so the Bluetooth remote microphone still works).
+
+Every action in `debloat.conf` is rootless and reversible:
+
+- `uninstall` runs `pm uninstall --user 0 <pkg>` (reversible via
+  `adb shell cmd package install-existing <pkg>` or `mise run revert`).
+- `disable` runs `pm disable-user --user 0 <pkg>` (app data is preserved;
+  reversible via `adb shell pm enable <pkg>` or `mise run revert`).
+- `keep` runs `pm enable <pkg>` so core apps stay active.
 
 ## Notes from the upstream project
 

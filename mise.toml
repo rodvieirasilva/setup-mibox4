@@ -1,6 +1,7 @@
 [tools]
 shellcheck = "latest"
 shfmt = "latest"
+gitleaks = "latest"
 
 [tasks.connect]
 description = "Connect to the Mi Box over adb and print model info"
@@ -18,6 +19,14 @@ run = "./scripts/setup/tune.sh --safe"
 description = "Preview the safe tuning set without changing anything"
 run = "./scripts/setup/tune.sh --safe --dry-run"
 
+[tasks.debloat]
+description = "Apply debloat.conf (uninstall/disable/keep packages)"
+run = "./scripts/setup/tune.sh --debloat"
+
+[tasks.debloat-dry]
+description = "Preview debloat.conf actions without changing anything"
+run = "./scripts/setup/tune.sh --debloat --dry-run"
+
 [tasks.revert]
 description = "Undo the tuning and re-enable disabled packages"
 run = "./scripts/setup/revert.sh"
@@ -25,3 +34,26 @@ run = "./scripts/setup/revert.sh"
 [tasks.rj-theme]
 description = "Build the RJ wallpaper/splash and push them to the box"
 run = "./scripts/setup/rj-theme.sh"
+
+[tasks.lint]
+description = "Run bash -n and shellcheck -S warning on all scripts"
+run = """
+bash -n scripts/lib.sh scripts/check/*.sh scripts/setup/*.sh
+shellcheck -S warning scripts/lib.sh scripts/check/*.sh scripts/setup/*.sh
+"""
+
+[tasks.format]
+description = "Format all shell scripts with shfmt"
+run = "shfmt -w -i 2 -ci scripts/"
+
+[tasks.format-check]
+description = "Check shell script formatting with shfmt"
+run = "shfmt -d -i 2 -ci scripts/"
+
+[tasks.secrets]
+description = "Scan git history for secrets with gitleaks"
+run = "gitleaks git --no-banner --redact"
+
+[tasks.check]
+description = "Run lint, format-check, and secrets checks"
+depends = ["lint", "format-check", "secrets"]

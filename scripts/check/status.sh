@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # Read-only health, RAM/ZRAM, process-limit, storage and AOT status of the Mi Box 4.
 # Adapted from andreytsar/mibox4-tuning (see docs/tuning.md).
+# Usage: ./scripts/check/status.sh
+# Dependencies: adb, device.local.txt (ADB_SERIAL)
 
-# shellcheck disable=SC1091
-source "$(dirname "$0")/../lib.sh"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/lib.sh
+source "$SCRIPT_DIR/../lib.sh"
 
 adb_connect
 
+# Expand variables and commands on the remote Android shell, not locally.
 # shellcheck disable=SC2016
 adb_sh '
 echo "=== DEVICE ==="
