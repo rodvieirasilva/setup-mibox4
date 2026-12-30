@@ -120,7 +120,7 @@ Because the Mi Box 4 has a locked bootloader, the RJ experience lives in
 dedicated companion Android TV apps using the `#080F21` navy / `#7AA2F7` /
 `#7DCFFF` blue palette, while Fotoo remains the screensaver:
 
-- **RJ Launcher** ([rodvieirasilva/mibox-launcher](https://github.com/rodvieirasilva/mibox-launcher),
+- **RJ Launcher** ([rodvieirasilva/rj-launcher](https://github.com/rodvieirasilva/rj-launcher),
   `submodules/mibox-launcher`, package `app.mibox.launcher`):
   - `RjSplash`: animated `R ♥ J` splash screen with beating heart, bubble rings,
     and drifting blue hearts

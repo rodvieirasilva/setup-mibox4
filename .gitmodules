@@ -3,4 +3,4 @@
 	url = https://github.com/andreytsar/mibox4-tuning
 [submodule "submodules/mibox-launcher"]
 	path = submodules/mibox-launcher
-	url = git@github.com:rodvieirasilva/mibox-launcher.git
+	url = git@github.com:rodvieirasilva/rj-launcher.git
