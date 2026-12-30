@@ -35,6 +35,14 @@ run = "./scripts/setup/revert.sh"
 description = "Build the RJ wallpaper/splash and push them to the box"
 run = "./scripts/setup/rj-theme.sh"
 
+[tasks.rj-launcher]
+description = "Download, verify, and install the RJ Super Launcher APK from GitHub Releases over adb"
+run = "./scripts/setup/rj-launcher.sh"
+
+[tasks.rj-launcher-dry]
+description = "Preview the RJ Super Launcher APK download and adb install without changing anything"
+run = "./scripts/setup/rj-launcher.sh --dry-run"
+
 [tasks.rj-files]
 description = "Download, verify, and install the RJ Files APK over adb"
 run = "./scripts/setup/rj-files.sh"
