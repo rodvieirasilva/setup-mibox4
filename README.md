@@ -152,6 +152,44 @@ dedicated companion Android TV apps using the `#080F21` navy / `#7AA2F7` /
 ![RJ All apps](docs/images/rj-apps.png)
 ![RJ Splash](docs/images/rj-splash.png)
 
+## Observability
+
+This repository has no runtime service, `process-compose`, OpenTelemetry Collector
+or log shipper of its own: the scripts only drive ADB and download GitHub Release
+APKs. The Mi Box 4's telemetry comes from the apps running on the box, following
+the homelab engineering checklist at
+`ai-utils/skills/engineering-guides/observability-checklist.md`
+(`/home/rvs/dev/ai-utils/skills/engineering-guides/observability-checklist.md`).
+
+- **Source:** **RJ Super Launcher** (`app.mibox.launcher`,
+  [rj-launcher](https://github.com/rodvieirasilva/rj-launcher), source at
+  `/home/rvs/dev/rj-launcher`) has built-in OpenObserve OTLP/JSON hostmetrics
+  (every 60 s) and an embedded LAN API on port `8788`
+  (`http://mibox4.home.arpa:8788`): `/healthz`, `/readyz`, `/version`,
+  `/metrics` (Prometheus text), `/statlite/metrics` (StatLite v1 JSON),
+  `/openapi.json`, `/llms.txt`, and `POST /api/v1/telemetry/push` to force an
+  immediate OTLP push.
+- **OpenObserve identity:** `host.name` / `host.id` = `mibox4`,
+  `service.name` = `rj-super-launcher`, `deployment.environment` = `homelab`,
+  `os.description` = `Android 9 TV (MIBOX4)`, `host.arch` = `arm`. OTLP/JSON
+  hostmetrics land in the `system_*` metric streams (for example
+  `system_cpu_logical_count`, `system_memory_usage`,
+  `system_filesystem_usage`, `system_network_io`, `system_uptime`). The homelab
+  vmagent in `setup-motog8power/openobserve/vmagent.yaml` also scrapes
+  `/metrics` as job `rj-super-launcher` (`host=mibox4`,
+  `service=rj-super-launcher`, `instance=mibox4.home.arpa:8788`,
+  `env=homelab`), feeding the `rj_launcher_*` metric streams, and
+  `setup-motog8power/openobserve/otelcol.yaml` probes
+  `http://mibox4.home.arpa:8788/healthz`. Launcher logs (`AppLogger`) go only
+  to Android logcat and are not shipped to OpenObserve.
+- **Configuration (owned by rj-launcher, not this repository):** the OTLP
+  endpoint and credentials are provisioned at runtime via `PUT /api/v1/ui/config`
+  or `./scripts/deploy-adb.sh --configure-otlp` in the rj-launcher repository,
+  using `RJ_OTLP_ENDPOINT`, `RJ_OTLP_HOST_HEADER`, `RJ_OTLP_HOST_NAME`
+  (default `mibox4`), `RJ_OTLP_USER` and `RJ_OTLP_PASSWORD`. This repository
+  stores no observability secrets or `.env` (`device.local.txt` and `.env` are
+  gitignored).
+
 ## Repo
 
 | Path | Purpose |
